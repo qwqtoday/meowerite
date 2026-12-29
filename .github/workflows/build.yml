@@ -62,6 +62,8 @@ jobs:
 
       - name: Open-IOV Release Tag
         id: openiov-release-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           OPENIOV_RELEASE_TAG=$(gh api repos/arthurrasmusson/open-iov/releases/latest --jq '.tag_name')
           echo "OPENIOV_RELEASE_TAG=${OPENIOV_RELEASE_TAG}" >> $GITHUB_ENV
@@ -157,4 +159,3 @@ jobs:
           # https://github.com/coreos/rpm-ostree/issues/5509
           # use old bundle format, so we can use newer cosign 3.X.X instead of 2.X.X
           cosign sign -y --new-bundle-format=false --use-signing-config=false --key env://COSIGN_PRIVATE_KEY ${IMAGE_REGISTRY}/${IMAGE_NAME}@${DIGEST}
-
