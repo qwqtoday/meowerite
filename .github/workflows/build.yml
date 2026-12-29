@@ -60,14 +60,6 @@ jobs:
 
           echo "DEFAULT_TAG=${DEFAULT_TAG}" >> $GITHUB_ENV
 
-      - name: Open-IOV Release Tag
-        id: openiov-release-tag
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          OPENIOV_RELEASE_TAG=$(gh api repos/arthurrasmusson/open-iov/releases/latest --jq '.tag_name')
-          echo "OPENIOV_RELEASE_TAG=${OPENIOV_RELEASE_TAG}" >> $GITHUB_ENV
-
       - name: Prepare environment
         run: |
           # Lowercase the image uri https://github.com/macbre/push-to-ghcr/issues/12
